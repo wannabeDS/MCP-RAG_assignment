@@ -1,0 +1,13 @@
+fastapi>=0.109.0
+uvicorn>=0.27.0
+fastmcp>=0.1.0
+pydantic>=2.6.0
+httpx>=0.26.0
+chromadb>=0.4.22
+sentence-transformers>=2.3.1
+streamlit>=1.31.0
+langchain>=0.1.0
+langgraph>=0.0.20
+pytest>=8.0.0
+pytest-asyncio>=0.23.5
+ruff>=0.2.0

@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  alarm-api-simulator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: python connectors/alarm_api_simulator.py
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: python mcp-servers/alarm-management/server.py
+    environment:
+      - ALARM_API_BASE_URL=http://alarm-api-simulator:8000
+    ports:
+      - "9000:9000"
+    depends_on:
+      alarm-api-simulator:
+        condition: service_healthy
+
+  copilot-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: streamlit run apps/frontend/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - LLM_PROVIDER=mock
+      - ALARM_API_BASE_URL=http://alarm-api-simulator:8000
+      - MCP_SERVER_URL=http://mcp-server:9000
+    depends_on:
+      - mcp-server
