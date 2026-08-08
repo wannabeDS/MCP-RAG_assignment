@@ -8,9 +8,37 @@ This copilot empowers reliability engineers and plant operators to investigate r
 
 ## 📽️ Demo & Walkthrough
 
-* **10-Minute Demo Video:** [Link to Demo Video (YouTube / Google Drive / Release Assets)](#) *(Update with your video link)*
-* **Architecture Overview:** See [`docs/architecture.md`](docs/architecture.md) and [`docs/architecture-diagram.png`](docs/architecture-diagram.png).
-
+* **Architecture Overview:**
++-----------------------------------------------------------------------------------+
+|                                  STREAMLIT GUI                                    |
+|       (Chat Interface, Data Tables, Citations, MCP Execution Trace Timeline)      |
++------------------------------------------+----------------------------------------+
+                                           | HTTP
+                                           v
++-----------------------------------------------------------------------------------+
+|                            COPILOT ORCHESTRATION LAYER                            |
+|             (LangGraph State Machine / Local Mock Orchestrator Engine)            |
+|                                                                                   |
+|  +----------------------------------+     +------------------------------------+  |
+|  |        MCP Client Manager        |     |        Document RAG Engine         |  |
+|  |  (Discovery, Invocation, Trace)  |     |     (ChromaDB / Vector Search)     |  |
+|  +-----------------+----------------+     +-----------------+------------------+  |
++--------------------+----------------------------------------+---------------------+
+                     | JSON-RPC                               | Vector Query
+                     v                                        v
++--------------------+-----------------+    +-----------------+---------------------+
+|        CANDIDATE MCP SERVER          |    |          DOCUMENT CORPUS            |
+|     (FastMCP Python Server)          |    |     (Equipment Manuals & SOPs)      |
++--------------------+-----------------+    +-------------------------------------+
+                     | REST / SQL
+                     v
++--------------------+--------------------------------------------------------------+
+|                          MOCK BACKEND & DATA SOURCES                              |
+|  +-------------------------------------+   +-----------------------------------+  |
+|  |     Alarm Management API Simulator  |   |   Structured CMMS / Maintenance   |  |
+|  |   (FastAPI - Postman Spec Compliant)|   |        (SQLite Database)          |  |
+|  +-------------------------------------+   +-----------------------------------+  |
++-----------------------------------------------------------------------------------+
 ---
 
 ## 🎯 Selected Use Case
