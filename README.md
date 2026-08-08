@@ -8,32 +8,43 @@ This copilot empowers reliability engineers and plant operators to investigate r
 
 
 * **Architecture Overview:**
-graph TD
-    UI[Streamlit GUI<br/>Chat, Tables, Citations, Timeline] -->|HTTP / REST| ORCH[Copilot Orchestrator<br/>LangGraph State Machine]
-    
-    subgraph Orchestration Core
-        ORCH --> MCP_CLIENT[MCP Client Manager]
-        ORCH --> RAG_ENG[Document RAG Engine]
+```mermaid
+flowchart TD
+    subgraph PRESENTATION["Presentation Layer"]
+        GUI["Streamlit Web GUI<br/>• Interactive Chat Panel<br/>• Alarm & Work Order Tables<br/>• Document Citations<br/>• MCP Execution Trace Timeline"]
     end
 
-    MCP_CLIENT -->|JSON-RPC / Port 9000| MCP_SERVER[FastMCP Server<br/>ABB-Ability-Alarm-CMMS-MCP]
-    RAG_ENG -->|Vector Search| CHROMA[(ChromaDB Vector Store<br/>Equipment Manuals & SOPs)]
-
-    subgraph External Sources & Backend
-        MCP_SERVER -->|HTTP / Port 8000| SIMULATOR[FastAPI Alarm API Simulator<br/>Postman Spec Compliant]
-        MCP_SERVER -->|SQL Query| CMMS[(SQLite CMMS Database<br/>Work Orders & Maintenance)]
+    subgraph COPILOT["Copilot Orchestration Layer"]
+        ORCH["LangGraph Copilot Orchestrator<br/>(Query Decomposition & Agent Logic)"]
+        CLIENT["MCP Client Manager<br/>• Tool Discovery & Validation<br/>• Trace Propagation (X-Trace-ID)<br/>• Error & Timeout Handling"]
+        RAG_ENG["Document RAG Engine<br/>• Vector Search & Grounding<br/>• Prompt Injection Guardrails<br/>• Citation Metadata Formatter"]
     end
 
-    classDef gui fill:#1f77b4,stroke:#333,stroke-width:1px,color:#fff;
-    classDef mcp fill:#2ca02c,stroke:#333,stroke-width:1px,color:#fff;
-    classDef rag fill:#ff7f0e,stroke:#333,stroke-width:1px,color:#fff;
-    classDef backend fill:#d62728,stroke:#333,stroke-width:1px,color:#fff;
+    subgraph MCP_LAYER["Standardized Protocol Layer"]
+        SERVER["FastMCP Server<br/>(ABB-Ability-Alarm-CMMS-MCP)<br/>Port: 9000"]
+    end
 
-    class UI gui;
-    class MCP_CLIENT,MCP_SERVER mcp;
-    class RAG_ENG,CHROMA rag;
-    class SIMULATOR,CMMS backend;
+    subgraph DATA_SOURCES["Data Sources & Core Backend"]
+        SIMULATOR["Alarm API Simulator<br/>(FastAPI - Postman Spec Compliant)<br/>Port: 8000"]
+        CMMS["CMMS Work-Order DB<br/>(SQLite Database)"]
+        VECTOR_DB[("ChromaDB Vector Store<br/>(Equipment Manuals & SOPs)")]
+    end
 
+    GUI -->|HTTP / REST| ORCH
+    ORCH --> CLIENT
+    ORCH --> RAG_ENG
+
+    CLIENT -->|JSON-RPC| SERVER
+    RAG_ENG -->|Semantic Vector Search| VECTOR_DB
+
+    SERVER -->|HTTP REST APIs| SIMULATOR
+    SERVER -->|SQL Queries| CMMS
+```
+
+## 🎯 Selected Use Case
+
+**Maintenance and Work-Order Intelligence Copilot**
+                           
 ## 🎯 Selected Use Case
 
 **Maintenance and Work-Order Intelligence Copilot**
