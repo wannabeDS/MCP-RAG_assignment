@@ -1,12 +1,11 @@
 # ⚙️ Maintenance & Work-Order Intelligence Copilot
 
-An enterprise-grade, AI-driven **Maintenance and Work-Order Intelligence Copilot** built for the **ABB Ability™ Genix** platform architecture. 
+An enterprise-grade, AI-driven **Maintenance and Work-Order Intelligence Copilot** built for platform architecture. 
 
 This copilot empowers reliability engineers and plant operators to investigate recurring alarm storms, query structured CMMS work orders, and extract grounded troubleshooting procedures from technical manuals through a unified natural-language interface.
 
 ---
 
-## 📽️ Demo & Walkthrough
 
 * **Architecture Overview:**
 +-----------------------------------------------------------------------------------+
@@ -75,7 +74,7 @@ This copilot empowers reliability engineers and plant operators to investigate r
 
 ## 🔌 MCP Server Description & Tool Catalog
 
-The candidate-developed MCP server (`ABB-Ability-Alarm-CMMS-MCP`) exposes backend source-system capabilities over standard JSON-RPC interface contracts.
+The candidate-developed MCP server exposes backend source-system capabilities over standard JSON-RPC interface contracts.
 
 ### Registered MCP Tools
 | Tool Name | Description | Source System Operation |
