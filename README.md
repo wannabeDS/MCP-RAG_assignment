@@ -21,7 +21,7 @@ flowchart TD
     end
 
     subgraph MCP_LAYER["Standardized Protocol Layer"]
-        SERVER["FastMCP Server<br/>(ABB-Ability-Alarm-CMMS-MCP)<br/>Port: 9000"]
+        SERVER["FastMCP Server<br/>(Alarm-CMMS-MCP)<br/>Port: 9000"]
     end
 
     subgraph DATA_SOURCES["Data Sources & Core Backend"]
