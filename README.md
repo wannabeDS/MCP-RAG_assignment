@@ -8,37 +8,31 @@ This copilot empowers reliability engineers and plant operators to investigate r
 
 
 * **Architecture Overview:**
-+-----------------------------------------------------------------------------------+
-|                                  STREAMLIT GUI                                    |
-|       (Chat Interface, Data Tables, Citations, MCP Execution Trace Timeline)      |
-+------------------------------------------+----------------------------------------+
-                                           | HTTP
-                                           v
-+-----------------------------------------------------------------------------------+
-|                            COPILOT ORCHESTRATION LAYER                            |
-|             (LangGraph State Machine / Local Mock Orchestrator Engine)            |
-|                                                                                   |
-|  +----------------------------------+     +------------------------------------+  |
-|  |        MCP Client Manager        |     |        Document RAG Engine         |  |
-|  |  (Discovery, Invocation, Trace)  |     |     (ChromaDB / Vector Search)     |  |
-|  +-----------------+----------------+     +-----------------+------------------+  |
-+--------------------+----------------------------------------+---------------------+
-                     | JSON-RPC                               | Vector Query
-                     v                                        v
-+--------------------+-----------------+    +-----------------+---------------------+
-|        CANDIDATE MCP SERVER          |    |          DOCUMENT CORPUS            |
-|     (FastMCP Python Server)          |    |     (Equipment Manuals & SOPs)      |
-+--------------------+-----------------+    +-------------------------------------+
-                     | REST / SQL
-                     v
-+--------------------+--------------------------------------------------------------+
-|                          MOCK BACKEND & DATA SOURCES                              |
-|  +-------------------------------------+   +-----------------------------------+  |
-|  |     Alarm Management API Simulator  |   |   Structured CMMS / Maintenance   |  |
-|  |   (FastAPI - Postman Spec Compliant)|   |        (SQLite Database)          |  |
-|  +-------------------------------------+   +-----------------------------------+  |
-+-----------------------------------------------------------------------------------+
----
+graph TD
+    UI[Streamlit GUI<br/>Chat, Tables, Citations, Timeline] -->|HTTP / REST| ORCH[Copilot Orchestrator<br/>LangGraph State Machine]
+    
+    subgraph Orchestration Core
+        ORCH --> MCP_CLIENT[MCP Client Manager]
+        ORCH --> RAG_ENG[Document RAG Engine]
+    end
+
+    MCP_CLIENT -->|JSON-RPC / Port 9000| MCP_SERVER[FastMCP Server<br/>ABB-Ability-Alarm-CMMS-MCP]
+    RAG_ENG -->|Vector Search| CHROMA[(ChromaDB Vector Store<br/>Equipment Manuals & SOPs)]
+
+    subgraph External Sources & Backend
+        MCP_SERVER -->|HTTP / Port 8000| SIMULATOR[FastAPI Alarm API Simulator<br/>Postman Spec Compliant]
+        MCP_SERVER -->|SQL Query| CMMS[(SQLite CMMS Database<br/>Work Orders & Maintenance)]
+    end
+
+    classDef gui fill:#1f77b4,stroke:#333,stroke-width:1px,color:#fff;
+    classDef mcp fill:#2ca02c,stroke:#333,stroke-width:1px,color:#fff;
+    classDef rag fill:#ff7f0e,stroke:#333,stroke-width:1px,color:#fff;
+    classDef backend fill:#d62728,stroke:#333,stroke-width:1px,color:#fff;
+
+    class UI gui;
+    class MCP_CLIENT,MCP_SERVER mcp;
+    class RAG_ENG,CHROMA rag;
+    class SIMULATOR,CMMS backend;
 
 ## 🎯 Selected Use Case
 
